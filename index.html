@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cryo</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Courier New", monospace;
+        background: #0b1a2a; /* icy dark blue base */
+        color: #00e5ff;
+        overflow: hidden;
+        position: relative;
+      }
+
+      /* Glowing Cryo header */
+      h1 {
+        font-size: 4em;
+        text-align: center;
+        margin-top: 100px;
+        color: #00e5ff;
+        text-shadow: 0 0 10px #00e5ff, 0 0 20px #00c5dd, 0 0 40px #0099aa,
+          0 0 80px #006677, 0 0 150px #004466;
+        animation: glowPulse 2s infinite alternate;
+        letter-spacing: 4px;
+        z-index: 2;
+        position: relative;
+      }
+
+      @keyframes glowPulse {
+        0% {
+          text-shadow: 0 0 10px #00e5ff, 0 0 20px #00c5dd, 0 0 40px #0099aa,
+            0 0 80px #006677;
+        }
+        50% {
+          text-shadow: 0 0 20px #00e5ff, 0 0 40px #00c5dd, 0 0 80px #0099aa,
+            0 0 150px #006677;
+        }
+        100% {
+          text-shadow: 0 0 10px #00e5ff, 0 0 20px #00c5dd, 0 0 40px #0099aa,
+            0 0 80px #006677;
+        }
+      }
+
+      /* Frosty Download button */
+      .btn {
+        display: block;
+        margin: 30px auto 0 auto; /* positions button under the title */
+        padding: 8px 20px; /* vertical and horizontal padding */
+        font-size: 1.8em; /* text size */
+        width: 200px; /* exact button width */
+        text-align: center;
+        border: 0.6px solid #00e5ff;
+        color: #00e5ff;
+        text-decoration: none;
+        border-radius: 4px;
+        text-shadow: 0 0 5px #00e5ff;
+        background: rgba(0, 229, 255, 0.05);
+        backdrop-filter: blur(4px);
+        box-shadow: 0 0 15px #00e5ff, 0 0 30px #00c5dd;
+        transition: 0.3s;
+        position: relative;
+        z-index: 2;
+      }
+      .btn:hover {
+        background: rgba(0, 229, 255, 0.25);
+        color: #0b1a2a;
+        box-shadow: 0 0 25px #00e5ff, 0 0 50px #00c5dd;
+        transform: scale(1.05);
+      }
+
+      /* Canvas overlay for icy particles */
+      canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="ice"></canvas>
+    <h1>CRYO</h1>
+    <!-- DOWNLOAD button points to your file -->
+    <a href="yourfile.zip" download class="btn">DOWNLOAD</a>
+
+    <script>
+      const canvas = document.getElementById("ice");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      // Icy particles
+      const particles = [];
+      const particleCount = 150;
+
+      for (let i = 0; i < particleCount; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          radius: Math.random() * 2 + 1,
+          speed: Math.random() * 0.5 + 0.2,
+          angle: Math.random() * Math.PI * 2,
+          alpha: Math.random() * 0.5 + 0.3,
+        });
+      }
+
+      function draw() {
+        // Gradient icy background
+        const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
+        gradient.addColorStop(0, "#0b1a2a");
+        gradient.addColorStop(1, "#002b40");
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Draw icy particles
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += Math.cos(p.angle) * p.speed;
+          p.y += Math.sin(p.angle) * p.speed;
+
+          if (p.x < 0) p.x = canvas.width;
+          if (p.x > canvas.width) p.x = 0;
+          if (p.y < 0) p.y = canvas.height;
+          if (p.y > canvas.height) p.y = 0;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(0, 229, 255, ${p.alpha})`;
+          ctx.fill();
+        }
+      }
+
+      setInterval(draw, 30);
+
+      window.addEventListener("resize", () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      });
+    </script>
+  </body>
+</html>
